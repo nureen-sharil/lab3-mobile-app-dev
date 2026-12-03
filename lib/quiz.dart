@@ -1,10 +1,31 @@
 import 'package:flutter/material.dart';
+import 'package:quiz_app/start_screen.dart';
+import 'package:quiz_app/questions_screen.dart';
 
-class Quiz extends StatelessWidget {
+class Quiz extends StatefulWidget {
    Quiz({super.key});
 
   @override
+  State<Quiz> createState() => _QuizState();
+}
+
+class _QuizState extends State<Quiz> {
+var activeScreen = 'start-screen';
+
+void switchScreen() {
+  setState(() {
+    activeScreen = 'questions-screen';
+  });
+}
+
+  @override
   Widget build(BuildContext context) {
+    Widget currentScreen = StartScreen(switchScreen);
+
+  if (activeScreen == 'questions-screen') {
+    currentScreen = QuestionsScreen();
+  }
+
     return MaterialApp(
       home: Scaffold(
         body: Container(
@@ -16,50 +37,7 @@ class Quiz extends StatelessWidget {
             ), //LinearGradient
           ), //BoxDecoration
 
-          child: Center(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Image.asset(
-                  'assets/quiz-logo.png', width: 300,
-                ),
-
-                //Space between image and text
-                const SizedBox(height: 20),
-
-                const Text(
-                  "Flutter Quiz App",
-                style: TextStyle(
-                  color: Colors.white, 
-                  fontSize: 24, 
-                  fontWeight: FontWeight.bold
-                  ),
-                  ),
-
-                //Space between text and button
-                const SizedBox(height: 20),
-
-                //Outlined button with icon
-                OutlinedButton.icon(
-                onPressed: () {}, 
-                style: OutlinedButton.styleFrom(
-                  foregroundColor: Colors.white,
-                  side: const BorderSide(
-                    width: 2, 
-                    color: Colors.white
-                    ) //BorderSide
-                ), //Set the border color and width
-
-                //Label and icon for the button
-                label: const Text(
-                  "Start Quiz", 
-                style: TextStyle(color: Colors.white, fontSize: 18),),
-                icon: const Icon(Icons.arrow_right_alt),
-                ), //Add icon to the button
-                
-              ],
-            ), //Column
-          ), //Center
+          child: currentScreen,
         ), //Container
       ), //Scaffold
     ); //MaterialApp
