@@ -1,4 +1,4 @@
-import 'package:quiz_app/quiz_question_model.dart';
+import 'package:quiz_app/models/quiz_question_model.dart';
 
 const questions = [
   QuizQuestionModel(

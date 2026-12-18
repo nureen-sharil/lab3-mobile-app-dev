@@ -11,7 +11,7 @@ class AnswerButton extends StatelessWidget{
     return Padding(
       padding: const EdgeInsets.all(8.0),
     child: ElevatedButton(
-      onPressed: () {},
+      onPressed: onTap,
       style: ElevatedButton.styleFrom(
         backgroundColor: Colors.deepPurple,
         foregroundColor: Colors.white,
